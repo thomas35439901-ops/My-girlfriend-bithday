@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日禮品兌換券</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            color: #e84393;
+            margin-bottom: 15px;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #636e72;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .scanned-info {
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #e84393;
+            font-size: 1.1rem;
+        }
+        
+        .gift-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .gift-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            width: 350px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .gift-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+        
+        .card-body {
+            padding: 30px 25px;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #2d3436;
+            text-align: center;
+        }
+        
+        .card-desc {
+            color: #636e72;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        .card-details {
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .detail-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .redeem-btn {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+        }
+        
+        .redeem-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 184, 148, 0.4);
+        }
+        
+        .redeemed {
+            background: linear-gradient(135deg, #636e72 0%, #b2bec3 100%);
+            cursor: not-allowed;
+        }
+        
+        .redeemed:hover {
+            transform: none;
+            box-shadow: 0 5px 15px rgba(99, 110, 114, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: auto;
+            padding: 25px;
+            color: #636e72;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .instructions h2 {
+            color: #e84393;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #fdcb6e;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .instructions ol {
+            padding-left: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .instructions li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .heart {
+            color: #e84393;
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .gift-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .gift-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        .special-note {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            border-radius: 15px;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heart heart"></i> 生日禮品兌換券 <i class="fas fa-heart heart"></i></h1>
+            <p class="subtitle">Happy Birthday to my girlfirend </p>
+            
+            <div class="scanned-info">
+                <p><i class="fas fa-qrcode"></i> Only for So Ho Ching use</p>
+                <p>特別為你製作時間: <span id="scan-time"></span></p>
+            </div>
+            
+            <div class="special-note">
+                每一張兌換券隨時可以兌現！
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> 兌換說明</h2>
+            <ol>
+                <li>選擇你想要兌換的禮品券</li>
+                <li>點擊"立即兌換"按鈕</li>
+                <li>我會立即為你安排兌現</li>
+                <li>每張兌換券僅限使用一次，並且需要支付費用</li>
+                <li>這些兌換券永遠有效，因為我對你的愛沒有期限</li>
+            </ol>
+        </div>
+        
+        <div class="gift-cards">
+            <!-- 兌換券 1 -->
+            <div class="gift-card">
+                <div class="card-header">
+                    <h2>美食制作券</h2>
+                    <p>Food Making Coupon</p>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">專屬廚師為你服務</h3>
+                    <p class="card-desc">憑此券可要求我為你製作任何你想吃的美食</p>
+                    
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span>有效期:</span>
+                            <span>永久有效</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>適用菜式:</span>
+                            <span>任何你想要的</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>費用:</span>
+                            <span>10 KISSES</span>
+                        </div>
+                    </div>
+                    
+                    <button class="redeem-btn" onclick="redeem(1)">立即兌換</button>
+                </div>
+            </div>
+            
+            <!-- 兌換券 2 -->
+            <div class="gift-card">
+                <div class="card-header">
+                    <h2>專屬約會券</h2>
+                    <p>Exclusive Date Coupon</p>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">浪漫約會之夜</h3>
+                    <p class="card-desc">憑此券可要求我規劃一個專屬我們的浪漫約會</p>
+                    
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span>有效期:</span>
+                            <span>永久有效</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>約會類型:</span>
+                            <span>由你決定</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>費用:</span>
+                            <span>20 HUGS</span>
+                        </div>
+                    </div>
+                    
+                    <button class="redeem-btn" onclick="redeem(2)">立即兌換</button>
+                </div>
+            </div>
+            
+            <!-- 兌換券 3 -->
+            <div class="gift-card">
+                <div class="card-header">
+                    <h2>$1500 Bag Coupon</h2>
+                    <p>購物禮券</p>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">心儀包包帶回家</h3>
+                    <p class="card-desc">憑此券可兌換價值$1500的包包一個</p>
+                    
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span>有效期:</span>
+                            <span>永久有效</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>適用品牌:</span>
+                            <span>由你選擇</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>費用:</span>
+                            <span>Free</span>
+                        </div>
+                    </div>
+                    
+                    <button class="redeem-btn" onclick="redeem(3)">立即兌換</button>
+                </div>
+            </div>
+            
+            <!-- 兌換券 4 -->
+            <div class="gift-card">
+                <div class="card-header">
+                    <h2>回到過去券</h2>
+                    <p>Back to the Past Coupon</p>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">重溫美好回憶</h3>
+                    <p class="card-desc">憑此券可重現我們過去的任何美好時刻</p>
+                    
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span>有效期:</span>
+                            <span>永久有效</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>重現場景:</span>
+                            <span>第一次約會等</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>費用:</span>
+                            <span>20 KISSES</span>
+                        </div>
+                    </div>
+                    
+                    <button class="redeem-btn" onclick="redeem(4)">立即兌換</button>
+                </div>
+            </div>
+            
+            <!-- 兌換券 5 -->
+            <div class="gift-card">
+                <div class="card-header">
+                    <h2>陪伴券</h2>
+                    <p>Accompaniment Coupon</p>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">全心全意陪伴你</h3>
+                    <p class="card-desc">憑此券可要求我陪伴你做任何你想做的事</p>
+                    
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span>有效期:</span>
+                            <span>永久有效</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>陪伴時長:</span>
+                            <span>一整天</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>費用:</span>
+                            <span>15 HUGS</span>
+                        </div>
+                    </div>
+                    
+                    <button class="redeem-btn" onclick="redeem(5)">立即兌換</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 生日禮物 - 兌換卷 | 兌換專線: 隨時呼叫男朋友 | 製作人: LSF</p>
+    </footer>
+
+    <script>
+        // 顯示當前時間
+        document.getElementById('scan-time').textContent = new Date().toLocaleString();
+        
+        // 兌換功能
+        function redeem(cardId) {
+            const cardName = getCardName(cardId);
+            if (confirm(`確定要兌換 ${cardName} 嗎？\n我會立即為你安排兌現！`)) {
+                alert('兌換成功！我很快就會為你安排兌現。愛你！');
+                
+                // 禁用已兌換的按鈕
+                const buttons = document.querySelectorAll('.redeem-btn');
+                buttons[cardId-1].classList.add('redeemed');
+                buttons[cardId-1].innerHTML = '已兌換 <i class="fas fa-heart"></i>';
+                buttons[cardId-1].disabled = true;
+                
+                // 添加一些動畫效果
+                const card = buttons[cardId-1].closest('.gift-card');
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 300);
+            }
+        }
+        
+        // 根據ID獲取兌換券名稱
+        function getCardName(id) {
+            const names = {
+                1: '美食制作券',
+                2: '專屬約會券',
+                3: '$1500 Bag Coupon',
+                4: '回到過去券',
+                5: '陪伴券'
+            };
+            return names[id] || '禮品兌換券';
+        }
+        
+        // 添加一些隨機的愛心動畫
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '<i class="fas fa-heart" style="color: #e84393;"></i>';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-50px';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            heart.style.zIndex = 0;
+            heart.style.pointerEvents = 'none';
+            document.body.appendChild(heart);
+            
+            const animationDuration = Math.random() * 5 + 5;
+            heart.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                { transform: `translateY(105vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: animationDuration * 1000,
+                easing: 'linear'
+            });
+            
+            setTimeout(() => {
+                document.body.removeChild(heart);
+            }, animationDuration * 1000);
+        }
+        
+        // 定期創建愛心
+        setInterval(createHearts, 800);
+    </script>
+</body>
+</html>
